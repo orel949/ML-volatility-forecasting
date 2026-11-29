@@ -39,6 +39,9 @@ def walk_forward_splits(dates, first_val_year=2012, last_val_year=2019, gap=5):
     return splits
 
 
+# Compute MSE and QLIKE between true and predicted log-volatility.
+# y_true and y_pred are log of volatility, so the variance is
+# exp(2 * log_vol)
 def regression_metrics(y_true, y_pred):
     y_true = np.asarray(y_true)
     y_pred = np.asarray(y_pred)
@@ -56,6 +59,11 @@ def regression_metrics(y_true, y_pred):
     }
 
 
+# Compute classification metrics for the volatility spike detection.
+# proba : predicted probabilities of a spike (class 1).
+# threshold : probability above which we predict a spike.
+# c_fn : cost of a missed spike (false negative).
+# c_fp : cost of a false alarm (false positive).
 def classification_metrics(y_true, proba, threshold=0.5, c_fn=5, c_fp=1):
     y_true = np.asarray(y_true)
     proba = np.asarray(proba)
