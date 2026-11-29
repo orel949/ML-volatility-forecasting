@@ -1,11 +1,10 @@
-"""Shared evaluation tools for the project.
+# Shared evaluation tools for the project.
+# Used by every model (classification and regression) so that all the
+# comparisons are fair:
+# - walk_forward_splits : time-based train / validation splits
+# - regression_metrics  : MSE and QLIKE
+# - classification_metrics : PR-AUC, recall, precision, F1, cost, accuracy
 
-Used by every model (classification and regression) so that all the
-comparisons are fair:
-    - walk_forward_splits : time-based train / validation splits
-    - regression_metrics  : MSE and QLIKE
-    - classification_metrics : PR-AUC, recall, precision, F1, cost, accuracy
-"""
 
 import numpy as np
 import pandas as pd
@@ -19,16 +18,12 @@ from sklearn.metrics import (
     accuracy_score,
 )
 
-
+# Return a list of (train_index, val_index), one pair per validation year.
+# dates : pd.Series of datetimes (one value per row of the dataset,
+# already filtered on 2006-2019, with index = row numbers).
+# gap : number of trading days removed between train and validation,
+# because the target of a row is the volatility of the next day.
 def walk_forward_splits(dates, first_val_year=2012, last_val_year=2019, gap=5):
-    """Return a list of (train_index, val_index), one pair per validation year.
-
-    dates : pd.Series of datetimes (one value per row of the dataset,
-            already filtered on 2006-2019, with index = row numbers).
-    gap   : number of trading days removed between train and validation,
-            because the target of a row is the volatility of the next day.
-    """
-
     # 1. Distinct trading days, sorted from oldest to newest
     trading_days = list(pd.Series(dates.unique()).sort_values())
 
@@ -61,13 +56,10 @@ def walk_forward_splits(dates, first_val_year=2012, last_val_year=2019, gap=5):
     return splits
 
 
+# Compute MSE and QLIKE between true and predicted log-volatility.
+# y_true and y_pred are log of volatility, so the variance is
+# exp(2 * log_vol)
 def regression_metrics(y_true, y_pred):
-    """Compute MSE and QLIKE between true and predicted log-volatility.
-
-    y_true and y_pred are log of volatility, so the variance is
-    exp(2 * log_vol).
-    """
-
     y_true = np.asarray(y_true)
     y_pred = np.asarray(y_pred)
 
@@ -91,15 +83,12 @@ def regression_metrics(y_true, y_pred):
     }
 
 
+# Compute classification metrics for the volatility spike detection.
+# proba : predicted probabilities of a spike (class 1).
+# threshold : probability above which we predict a spike.
+# c_fn : cost of a missed spike (false negative).
+# c_fp : cost of a false alarm (false positive).
 def classification_metrics(y_true, proba, threshold=0.5, c_fn=5, c_fp=1):
-    """Compute classification metrics for the volatility spike detection.
-
-    proba     : predicted probabilities of a spike (class 1).
-    threshold : probability above which we predict a spike.
-    c_fn      : cost of a missed spike (false negative).
-    c_fp      : cost of a false alarm (false positive).
-    """
-
     y_true = np.asarray(y_true)
     proba = np.asarray(proba)
 
