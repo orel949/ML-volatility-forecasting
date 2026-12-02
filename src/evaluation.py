@@ -10,9 +10,9 @@ from sklearn.metrics import (
     accuracy_score)
 
 # walk forward splits: 
-# exemple: fold 1: train set: 2006-2012 (minus last 5 trading days) validation set: 2013
-#          fold 2: train set: 2006-2013 (minus last 5 trading days) validation set: 2014
-#          ...
+# ex: fold 1: train set: 2006-2011 (minus last 5 trading days) validation set: 2012
+# fold 2: train set: 2006-2012 (minus last 5 trading days) validation set: 2013
+# etc
 def walk_forward_splits(dates, first_val_year=2012, last_val_year=2019, gap=5):
     trading_days = list(pd.Series(dates.unique()).sort_values())
 
