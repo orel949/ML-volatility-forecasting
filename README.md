@@ -15,7 +15,7 @@ All features are known at the close of day t. The reference models are the HAR m
 ## Data
 
 - Source: Yahoo Finance, downloaded once with the `yfinance` library (33 stocks, the S&P 500 and the VIX, January 2005 to December 2025).
-- `data/raw/yahoo_dataset.csv`: raw daily prices (184,905 rows, no missing values). The download code is at the top of `notebooks/data.ipynb` and is commented, so that we always work on the same frozen data.
+- `data/raw/yahoo_dataset.csv`: raw daily prices (184,905 rows, no missing values). The download code is at the top of `notebooks/01_data_preparation.ipynb` and is commented, so that we always work on the same frozen data.
 - `data/processed/features.csv`: final dataset (166,023 rows, from December 30, 2005 to December 30, 2025): date, ticker, 12 features and 2 targets.
 
 The data is shared only for this course. Yahoo Finance data is meant for personal and research use.
@@ -30,21 +30,27 @@ The data is shared only for this course. Yahoo Finance data is meant for persona
 ## Repository structure
 
 ```
+README.md
+requirements.txt                  Python packages with pinned versions
 data/
   raw/yahoo_dataset.csv           raw prices from Yahoo Finance
   processed/features.csv          final dataset (features and targets)
 notebooks/
-  data.ipynb                      data preparation: volatility, features, targets
+  01_data_preparation.ipynb       data preparation: volatility, features, targets
   02_data_analysis.ipynb          data analysis: missing values, distributions, extreme values, correlations
   03_evaluation_baselines.ipynb   walk-forward split and classification baselines (majority class, logistic regression)
   04_regression_baselines.ipynb   regression baselines (random walk, HAR)
   06_regression_models.ipynb      regression models (work in progress, week 3)
 src/
   evaluation.py                   walk-forward split and evaluation metrics
-results/
-  baselines_classification.csv    results of the classification baselines
-rendu/
+report/
   ML_Project_week1_PICHARD_DEHE-COHEN.pdf   week 1 deliverable (project specification)
+  ML_Project_week2_PICHARD_DEHE-COHEN.pdf   week 2 deliverable (data preparation and baseline)
+  latex/                          LaTeX source and figures of the week 2 report
+ai_governance/
+  CONTRIBUTIONS.md                ownership of the 4 modules
+  PROMPT_LOG.md                   main prompts used with AI tools
+  AI_AUDIT.md                     errors found in AI outputs and how we fixed them
 ```
 
 ## How to run
@@ -55,7 +61,7 @@ rendu/
    .venv/bin/python -m pip install -r requirements.txt
    ```
 2. Open the notebooks with the `.venv` kernel and run them in this order:
-   1. `data.ipynb` (creates `data/processed/features.csv`)
+   1. `01_data_preparation.ipynb` (creates `data/processed/features.csv`)
    2. `02_data_analysis.ipynb`
    3. `03_evaluation_baselines.ipynb`
    4. `04_regression_baselines.ipynb`
