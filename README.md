@@ -43,10 +43,11 @@ notebooks/
   06_regression_models.ipynb      regression models (work in progress, week 3)
 src/
   evaluation.py                   walk-forward split and evaluation metrics
+figures/
+  plot.png
 report/
   ML_Project_week1_PICHARD_DEHE-COHEN.pdf   week 1 deliverable (project specification)
   ML_Project_week2_PICHARD_DEHE-COHEN.pdf   week 2 deliverable (data preparation and baseline)
-  latex/                          LaTeX source and figures of the week 2 report
 ai_governance/
   CONTRIBUTIONS.md                ownership of the 4 modules
   PROMPT_LOG.md                   main prompts used with AI tools
