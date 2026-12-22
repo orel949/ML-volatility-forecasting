@@ -53,6 +53,7 @@ report/
   ML_Project_week2_PICHARD_DEHE-COHEN.pdf   week 2 deliverable (data preparation and baselines)
   ML_Project_week3_PICHARD_DEHE-COHEN.pdf   week 3 deliverable (models and validation results)
   ML_Project_week4_PICHARD_DEHE-COHEN.pdf   week 4 deliverable (final results and critical analysis)
+  Report_Group_PICHARD_DEHE_COHEN.pdf       final report
 ai_governance/
   CONTRIBUTIONS.md                ownership of the 4 modules
   PROMPT_LOG.md                   main prompts used with AI tools
